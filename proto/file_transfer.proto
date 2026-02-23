@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package FileTransfer;
+
+service FileService {
+    rpc UploadFile(stream FileChunk) returns (UploadStatus);
+    rpc DownloadFile(FileRequest) returns (stream FileChunk);
+}
+
+message FileChunk {
+    string fileName = 1;
+    bytes data = 2;
+    int64 offset = 3;
+    bool eof = 4;
+}
+
+message UploadStatus {
+    bool success = 1;
+    string message = 2;
+}
+
+message FileRequest {
+    string fileName = 1;
+}
